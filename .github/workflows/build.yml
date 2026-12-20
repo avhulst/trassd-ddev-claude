@@ -96,6 +96,22 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+  keepalive:
+    # GitHub disables scheduled workflows after 60 days without repo activity.
+    # Re-enabling a workflow resets that timer, so do it for both on every run.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable scheduled workflows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow enable build.yml
+          gh workflow enable test.yml
+
   cleanup:
     # Only prune after a new image was actually published.
     needs: build

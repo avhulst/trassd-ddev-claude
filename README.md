@@ -218,3 +218,7 @@ und per `token:` übergeben.
   DDEV-Webserver sind beide Debian-basiert.
 - `COPY --from` zieht automatisch die passende Architektur (arm64 auf Apple Silicon,
   sonst amd64).
+
+## Entwicklung mit KI-Unterstützung
+
+Dieses Projekt wird mit Unterstützung von Claude Code entwickelt. Alle Änderungen werden vor dem Merge von einem Menschen geprüft.
