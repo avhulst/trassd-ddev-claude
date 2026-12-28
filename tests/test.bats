@@ -93,6 +93,7 @@ DOCKERFILE
   assert_file_not_exist .ddev/web-build/claude-wrapper.sh
   assert_file_not_exist .ddev/commands/web/claude
   assert_file_not_exist .ddev/config.trassd-ddev-claude.yaml
+  assert_file_not_exist .ddev/docker-compose.trassd-ddev-claude.yaml
 }
 
 @test "migrates legacy .claude.json and keeps existing state" {
