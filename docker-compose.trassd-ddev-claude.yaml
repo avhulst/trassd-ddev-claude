@@ -1,0 +1,8 @@
+#ddev-generated
+# Claude's login, sessions and plugins live in ddev-global-cache. DDEV v1.25.6
+# and later don't mount it into the web container, so without this mount they
+# are lost whenever the container is recreated.
+services:
+  web:
+    volumes:
+      - ddev-global-cache:/mnt/ddev-global-cache
